@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advertise With Us — Strutline Media</title>
+<meta name="description" content="Submit your business for a Featured Business, Sponsored Listing or Business Spotlight placement on Strutline Media. All submissions are reviewed before publication.">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/advertise.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Strutline Media">
+<meta property="og:title" content="Advertise With Us — Strutline Media">
+<meta property="og:description" content="Get your business in front of our audience with Featured, Sponsored or Spotlight placements.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/advertise.html">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="premium.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(location.protocol==="file:"){addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070b14;color:#eef2ff;display:grid;place-items:center;padding:2rem;text-align:center;font:16px/1.6 system-ui,sans-serif";d.innerHTML="<div style=\"max-width:560px\"><h1 style=\"font-size:1.6rem\">Open this site through a local server</h1><p>Browsers block JavaScript modules when a page is opened by double-clicking (file://).</p><p><b>Windows:</b> double-click <code>start-windows.bat</code><br><b>Mac/Linux:</b> run <code>./start.sh</code><br>Then open <b>http://localhost:8080</b></p></div>";document.body.appendChild(d)})}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow" data-hero>Advertise With Us</span><h1 data-split>Put your business in the spotlight.</h1><p class="lead" data-hero>Submit your business below. Every submission is stored securely and reviewed by our team — nothing is published until it's approved.</p></div></section>
+
+<section class="section" style="padding-top:1rem"><div class="container">
+  <div class="section-head"><h2>Currently featured</h2></div>
+  <div id="ads-live" aria-live="polite"></div>
+</div></section>
+
+<section class="section" id="submit" style="padding-top:0"><div class="container" style="max-width:860px">
+  <div class="section-head"><span class="eyebrow">Submit</span><h2>Submit your advertisement</h2></div>
+  <form class="glass form" id="ad-form" novalidate>
+    <fieldset class="field">
+      <legend>Advertisement type *</legend>
+      <div class="type-pick">
+        <label><input type="radio" name="ad_type" value="featured" required><span class="card"><strong>Featured Business</strong><br><span class="muted">Highlighted placement on the homepage once approved.</span></span></label>
+        <label><input type="radio" name="ad_type" value="sponsored" required><span class="card"><strong>Sponsored Listing</strong><br><span class="muted">A sponsored entry in our business listings.</span></span></label>
+        <label><input type="radio" name="ad_type" value="spotlight" required><span class="card"><strong>Business Spotlight</strong><br><span class="muted">A larger, story-style showcase of your business.</span></span></label>
+      </div>
+      <span class="err" data-error-for="ad_type"></span>
+    </fieldset>
+    <div class="row">
+      <div class="field"><label for="business_name">Business name *</label><input id="business_name" name="business_name" required maxlength="120" autocomplete="organization"><span class="err" data-error-for="business_name"></span></div>
+      <div class="field"><label for="category">Business category *</label>
+        <select id="category" name="category" required><option value="">Select…</option><option>Retail &amp; E-commerce</option><option>Food &amp; Hospitality</option><option>Health &amp; Wellness</option><option>Professional Services</option><option>Home Services</option><option>Real Estate</option><option>Technology &amp; SaaS</option><option>Education</option><option>Beauty &amp; Fashion</option><option>Other</option></select><span class="err" data-error-for="category"></span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="website_url">Website URL *</label><input id="website_url" name="website_url" data-type="url" required placeholder="https://example.com" inputmode="url" autocomplete="url"><span class="err" data-error-for="website_url"></span></div>
+      <div class="field"><label for="contact_email">Contact email *</label><input id="contact_email" name="contact_email" type="email" required maxlength="160" autocomplete="email"><span class="hint">Used only for our review team — never shown publicly.</span><span class="err" data-error-for="contact_email"></span></div>
+    </div>
+    <div class="field"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" name="whatsapp" data-type="phone" required placeholder="+1 555 123 4567" inputmode="tel" autocomplete="tel"><span class="err" data-error-for="whatsapp"></span></div>
+    <div class="field"><label for="description">Business description *</label><textarea id="description" name="description" required minlength="30" maxlength="800"></textarea><span class="hint">30–800 characters.</span><span class="err" data-error-for="description"></span></div>
+    <div class="row">
+      <div class="field"><label for="logo">Business logo <span class="opt">(JPG, PNG, WebP)</span></label><input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp"><span class="err" data-error-for="logo"></span></div>
+      <div class="field"><label for="ad_image">Advertisement image <span class="opt">(JPG, PNG, WebP)</span></label><input id="ad_image" name="ad_image" type="file" accept="image/jpeg,image/png,image/webp"><span class="err" data-error-for="ad_image"></span></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_website" data-hp tabindex="-1" autocomplete="off"></label></div>
+    <div class="status" data-status role="status" aria-live="polite"></div>
+    <button class="btn btn-primary" type="submit">Submit for review</button>
+  </form>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="main.js"></script>
+<script type="module" src="page-advertise.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Strutline Media</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if(location.protocol==="file:"){addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070b14;color:#eef2ff;display:grid;place-items:center;padding:2rem;text-align:center;font:16px/1.6 system-ui,sans-serif";d.innerHTML="<div style=\"max-width:560px\"><h1 style=\"font-size:1.6rem\">Open this site through a local server</h1><p>Browsers block JavaScript modules when a page is opened by double-clicking (file://).</p><p><b>Windows:</b> double-click <code>start-windows.bat</code><br><b>Mac/Linux:</b> run <code>./start.sh</code><br>Then open <b>http://localhost:8080</b></p></div>";document.body.appendChild(d)})}</script>
+</head>
+<body>
+<section id="login" class="glass login-box" hidden>
+  <h1 style="font-size:1.8rem">Admin sign in</h1>
+  <p class="muted">Strutline Media dashboard. Authorized administrators only.</p>
+  <div id="login-notice"></div>
+  <form class="form" id="login-form" style="padding:0" novalidate>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username"></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+    <div class="status" data-status role="alert"></div>
+    <button class="btn btn-primary" type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="app" class="admin-shell" hidden>
+  <nav class="admin-side" aria-label="Admin sections">
+    <a class="brand" href="index.html" style="margin-bottom:1rem">STRUTLINE<small>ADMIN</small></a>
+    <button data-tab="ads">Advertisements</button>
+    <button data-tab="featured">Featured businesses</button>
+    <button data-tab="portfolio">Portfolio</button>
+    <button data-tab="reviews">Reviews</button>
+    <button data-tab="inquiries">Inquiries</button>
+    <button data-tab="services">Services</button>
+    <button data-tab="content">Homepage &amp; site content</button>
+    <button id="logout" style="margin-top:auto;color:#ffb4bc">Sign out</button>
+  </nav>
+  <main class="admin-main" id="panel" aria-live="polite"></main>
+</div>
+<dialog id="editor" aria-labelledby="editor-title"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="admin-app.js"></script>
+</body>
+</html>

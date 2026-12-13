@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Reviews — Strutline Media</title>
+<meta name="description" content="Read reviews from Strutline Media clients, or share your own experience. Reviews are published after approval.">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/reviews.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Strutline Media">
+<meta property="og:title" content="Client Reviews — Strutline Media">
+<meta property="og:description" content="Verified feedback from the businesses we work with.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/reviews.html">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="premium.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(location.protocol==="file:"){addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070b14;color:#eef2ff;display:grid;place-items:center;padding:2rem;text-align:center;font:16px/1.6 system-ui,sans-serif";d.innerHTML="<div style=\"max-width:560px\"><h1 style=\"font-size:1.6rem\">Open this site through a local server</h1><p>Browsers block JavaScript modules when a page is opened by double-clicking (file://).</p><p><b>Windows:</b> double-click <code>start-windows.bat</code><br><b>Mac/Linux:</b> run <code>./start.sh</code><br>Then open <b>http://localhost:8080</b></p></div>";document.body.appendChild(d)})}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow" data-hero>Client Reviews</span><h1 data-split>Straight from our clients.</h1><p class="lead" data-hero>Only real, approved reviews are shown here. Worked with us? Tell us how it went.</p></div></section>
+<section class="section" style="padding-top:1rem"><div class="container"><div class="grid grid-3" id="reviews-grid" aria-live="polite"></div></div></section>
+<section class="section" id="write" style="padding-top:0"><div class="container" style="max-width:760px">
+  <div class="section-head"><span class="eyebrow">Share your experience</span><h2>Write a review</h2><p class="muted">Reviews are published only after approval by our team.</p></div>
+  <form class="glass form" id="review-form" novalidate>
+    <div class="row">
+      <div class="field"><label for="client_name">Your name *</label><input id="client_name" name="client_name" required maxlength="100" autocomplete="name"><span class="err" data-error-for="client_name"></span></div>
+      <div class="field"><label for="company">Company *</label><input id="company" name="company" required maxlength="120" autocomplete="organization"><span class="err" data-error-for="company"></span></div>
+    </div>
+    <fieldset class="field"><legend>Rating *</legend>
+      <div class="rating" role="radiogroup" aria-label="Rating out of 5">
+        <input type="radio" id="r5" name="rating" value="5" required><label for="r5" title="5 stars"><span class="sr-only">5 stars</span>★</label>
+        <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="4 stars"><span class="sr-only">4 stars</span>★</label>
+        <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+        <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+        <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="1 star"><span class="sr-only">1 star</span>★</label>
+      </div><span class="err" data-error-for="rating"></span></fieldset>
+    <div class="field"><label for="review">Your review *</label><textarea id="review" name="review" required minlength="20" maxlength="1200"></textarea><span class="hint">20–1200 characters.</span><span class="err" data-error-for="review"></span></div>
+    <div class="row">
+      <div class="field"><label for="photo">Photo <span class="opt">(optional)</span></label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="err" data-error-for="photo"></span></div>
+      <div class="field"><label for="video_url">Video testimonial link <span class="opt">(optional)</span></label><input id="video_url" name="video_url" data-type="url" placeholder="https://youtube.com/…" inputmode="url"><span class="err" data-error-for="video_url"></span></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_website" data-hp tabindex="-1" autocomplete="off"></label></div>
+    <div class="status" data-status role="status" aria-live="polite"></div>
+    <button class="btn btn-primary" type="submit">Submit review</button>
+  </form>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="main.js"></script>
+<script type="module" src="page-reviews.js"></script>
+</body>
+</html>
