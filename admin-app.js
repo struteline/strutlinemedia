@@ -1,7 +1,7 @@
 import { supabase, isConfigured } from "./supabase.js";
 import { esc, safeUrl, slugify, fmtDate, digits, $, $$ } from "./utils.js";
 import { SERVICES, CONTENT_DEFAULTS, FAQS } from "./data.js";
-import { uploadImage } from "./upload.js";
+import { uploadImage, uploadVideo } from "./upload.js";
 
 const loginView = $("#login"), appView = $("#app"), panel = $("#panel"), editor = $("#editor");
 let current = "ads";
@@ -159,6 +159,7 @@ const EDITORS = {
     { n: "description", l: "Description (blank line = new paragraph)", t: "area" },
     { n: "services_provided", l: "Services provided (comma-separated)", t: "csv" },
     { n: "thumbnail_url", l: "Thumbnail", t: "image" },
+    { n: "video_url", l: "Video — paste a YouTube/Vimeo link OR upload an MP4 below (max 50 MB)", t: "video" },
     { n: "gallery", l: "Gallery image URLs (one per line) — add files below to upload", t: "gallery" },
     { n: "results", l: "Results — one per line: Label | Value", t: "kv" },
     { n: "results_verified", l: "I confirm these results are verified and may be shown publicly", t: "check" },
@@ -206,7 +207,7 @@ function fieldHtml(f, v) {
     const extra = f.t === "gallery" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Upload gallery images">` : "";
     return `<div class="field">${lab}<textarea id="${id}" name="${f.n}" ${f.req ? "required" : ""} style="min-height:${f.t === "area" ? 120 : 90}px">${esc(toInput(f, v))}</textarea>${extra}</div>`;
   }
-  const extra = f.t === "image" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" aria-label="Upload ${esc(f.l)}">` : "";
+  const extra = f.t === "video" ? `<input type="file" name="${f.n}__file" accept="video/mp4,video/webm" aria-label="Upload video">` : f.t === "image" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" aria-label="Upload ${esc(f.l)}">` : "";
   return `<div class="field">${lab}<input id="${id}" name="${f.n}" value="${esc(v ?? "")}" ${f.req ? "required" : ""} maxlength="400">${extra}</div>`;
 }
 const splitLines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -222,7 +223,7 @@ function readField(f, form) {
     case "kv": return splitLines(v).map((l) => { const [label, ...r] = l.split("|"); return { label: label.trim(), value: r.join("|").trim() }; }).filter((x) => x.label && x.value);
     case "qa": return splitLines(v).map((l) => { const [q, ...r] = l.split("|"); return { q: q.trim(), a: r.join("|").trim() }; }).filter((x) => x.q && x.a);
     case "team": return splitLines(v).map((l) => { const [name, role = "", bio = "", photo = ""] = l.split("|").map((x) => x.trim()); return { name, role, bio, photo: safeUrl(photo) }; }).filter((x) => x.name);
-    case "image": return safeUrl(v.trim()) || null;
+    case "image": case "video": return safeUrl(v.trim()) || null;
     default: return v.trim();
   }
 }
@@ -263,6 +264,7 @@ async function openEditor(table, id) {
         const fileInput = form.elements[`${f.n}__file`];
         if (!fileInput?.files?.length) continue;
         if (f.t === "image") data[f.n] = await uploadImage(cfg.bucket, fileInput.files[0]);
+        if (f.t === "video") { submit.textContent = "Uploading video…"; data[f.n] = await uploadVideo(cfg.bucket, fileInput.files[0]); }
         if (f.t === "gallery") for (const file of fileInput.files) data[f.n].push(await uploadImage(cfg.bucket, file));
       }
       const res = id ? await supabase.from(table).update(data).eq("id", id) : await supabase.from(table).insert(data);

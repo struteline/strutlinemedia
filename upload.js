@@ -34,3 +34,17 @@ export async function uploadImage(bucket, file) {
   if (error) throw error;
   return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
+
+const VIDEO_TYPES = { "video/mp4": "mp4", "video/webm": "webm" };
+export const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // Supabase free plan per-file limit
+
+/** Uploads an MP4/WebM video to a Supabase Storage bucket and returns the public URL. */
+export async function uploadVideo(bucket, file) {
+  const ext = VIDEO_TYPES[file.type];
+  if (!ext) throw new UserError("Please upload an MP4 or WebM video.");
+  if (file.size > MAX_VIDEO_BYTES) throw new UserError("Video is too large (max 50 MB on the free plan). Upload it to YouTube and paste the link instead.");
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from(bucket).upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
