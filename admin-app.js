@@ -37,29 +37,6 @@ async function showApp() {
   await show(current);
 }
 
-if (!isConfigured) {
-  loginView.hidden = false;
-  $("#login-notice").innerHTML = `<div class="status show error">Supabase isn't configured. Add your URL and anon key to <code>config.js</code> (see README).</div>`;
-  $("#login-form").hidden = true;
-} else {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (session && (await isAdmin())) await showApp();
-  else { if (session) await supabase.auth.signOut(); showLogin(); }
-
-  $("#login-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target), b = e.target.querySelector("button");
-    b.disabled = true;
-    const { error } = await supabase.auth.signInWithPassword({ email: fd.get("email"), password: fd.get("password") });
-    if (error) { showLogin("Invalid email or password."); b.disabled = false; return; }
-    if (!(await isAdmin())) { await supabase.auth.signOut(); showLogin("This account is not authorized as an administrator."); b.disabled = false; return; }
-    b.disabled = false; e.target.reset();
-    await showApp();
-  });
-  $("#logout").addEventListener("click", async () => { await supabase.auth.signOut(); showLogin(); });
-  supabase.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") showLogin(); });
-}
-
 /* ---------- tabs ---------- */
 const TABS = {
   ads: () => adsPanel(false), featured: () => adsPanel(true), portfolio: () => listPanel("projects"),
@@ -326,3 +303,28 @@ panel.addEventListener("click", (e) => {
     run(async () => must(await supabase.from("services").insert(SERVICES.map((s, i) => ({ ...s, sort_order: i, is_published: true })))), "Default services imported");
   }
 });
+
+/* ---------- start (runs last, after everything above is defined) ---------- */
+if (!isConfigured) {
+  loginView.hidden = false;
+  $("#login-notice").innerHTML = `<div class="status show error">Supabase isn't configured. Add your URL and anon key to <code>config.js</code> (see README).</div>`;
+  $("#login-form").hidden = true;
+} else {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session && (await isAdmin())) await showApp();
+  else { if (session) await supabase.auth.signOut(); showLogin(); }
+
+  $("#login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target), b = e.target.querySelector("button");
+    b.disabled = true;
+    const { error } = await supabase.auth.signInWithPassword({ email: fd.get("email"), password: fd.get("password") });
+    if (error) { showLogin("Invalid email or password."); b.disabled = false; return; }
+    if (!(await isAdmin())) { await supabase.auth.signOut(); showLogin("This account is not authorized as an administrator."); b.disabled = false; return; }
+    b.disabled = false; e.target.reset();
+    await showApp();
+  });
+  $("#logout").addEventListener("click", async () => { await supabase.auth.signOut(); showLogin(); });
+  supabase.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") showLogin(); });
+}
+
