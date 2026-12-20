@@ -161,6 +161,7 @@ const CONTENT_FIELDS = [
   { n: "intro_text", l: "Agency intro text", t: "area" },
   { n: "final_cta_title", l: "Final CTA title", t: "text" },
   { n: "final_cta_text", l: "Final CTA text", t: "area" },
+  { n: "socials", l: "Social links — one per line: Facebook | https://facebook.com/yourpage  (also Instagram, LinkedIn, YouTube)", t: "kv" },
   { n: "faqs", l: "FAQ — one per line: Question | Answer", t: "qa" },
   { n: "team", l: "Team (About page) — one per line: Name | Role | Bio | Photo URL (optional)", t: "team" },
 ];

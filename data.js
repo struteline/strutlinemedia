@@ -83,6 +83,13 @@ export const CONTENT_DEFAULTS = {
   final_cta_text: "Request a free audit and we'll review your current marketing, point out the biggest opportunities, and outline a practical plan.",
 };
 
+// Default social links (editable later in Admin → Homepage & site content → Social links).
+export const DEFAULT_SOCIALS = [
+  { label: "Facebook", value: "https://www.facebook.com/profile.php?id=61597184925231" },
+  { label: "Instagram", value: "https://www.instagram.com/strutlinemedia2.o/" },
+  { label: "YouTube", value: "https://youtube.com/@strutlinemedia" },
+];
+
 export const FAQS = [
   { q: "What does a free audit include?", a: "We review your website, ads, search presence and tracking setup, then share the biggest opportunities and a suggested plan. There's no obligation to continue." },
   { q: "How much do your services cost?", a: "Pricing depends on scope, channels and ad spend. After the free audit we send a clear proposal so you know exactly what's included." },
@@ -98,3 +105,5 @@ export const SAMPLE_PROJECTS = [
   { slug: "sample-ecommerce", title: "Sample Project — E-commerce Growth", client_name: "Sample Store", industry: "E-commerce", category: "Paid Advertising", is_sample: true, thumbnail_url: "", gallery: [], services_provided: ["Google Ads Management", "Conversion Optimization"], results: [], results_verified: false, description: "Placeholder case study. Replace this from the admin dashboard once you have real client work to showcase." },
   { slug: "sample-brand-launch", title: "Sample Project — Brand Launch", client_name: "Sample Startup", industry: "Startups", category: "Branding & Content", is_sample: true, thumbnail_url: "", gallery: [], services_provided: ["Graphic Design", "Social Media Marketing"], results: [], results_verified: false, description: "Placeholder case study for layout preview only." },
 ];
+
+CONTENT_DEFAULTS.socials = DEFAULT_SOCIALS;
