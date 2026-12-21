@@ -182,7 +182,8 @@ function fieldHtml(f, v) {
   if (f.t === "check") return `<div class="field"><label><input type="checkbox" id="${id}" name="${f.n}" ${v ? "checked" : ""} style="width:auto"> ${esc(f.l)}</label></div>`;
   if (f.t === "num") return `<div class="field">${lab}<input id="${id}" name="${f.n}" type="number" value="${esc(v ?? 0)}"></div>`;
   if (["area", "lines", "kv", "qa", "team", "gallery", "csv"].includes(f.t)) {
-    const extra = f.t === "gallery" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Upload gallery images">` : "";
+    const tool = f.t === "team" ? `<div class="photo-tool"><label for="team-photo-input">Upload a team photo to get its link</label><input type="file" id="team-photo-input" accept="image/jpeg,image/png,image/webp"><input id="team-photo-url" readonly placeholder="Photo link will appear here — copy it into the member's line after the last |" aria-label="Uploaded photo link"><span class="hint" id="team-photo-msg"></span></div>` : "";
+    const extra = tool ? tool : f.t === "gallery" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Upload gallery images">` : "";
     return `<div class="field">${lab}<textarea id="${id}" name="${f.n}" ${f.req ? "required" : ""} style="min-height:${f.t === "area" ? 120 : 90}px">${esc(toInput(f, v))}</textarea>${extra}</div>`;
   }
   const extra = f.t === "video" ? `<input type="file" name="${f.n}__file" accept="video/mp4,video/webm" aria-label="Upload video">` : f.t === "image" ? `<input type="file" name="${f.n}__file" accept="image/jpeg,image/png,image/webp" aria-label="Upload ${esc(f.l)}">` : "";
@@ -277,7 +278,23 @@ panel.addEventListener("submit", (e) => {
   }, "Content saved");
 });
 
-panel.addEventListener("change", (e) => {
+panel.addEventListener("change", async (e) => {
+  if (e.target.id === "team-photo-input") {
+    const file = e.target.files[0], msg = $("#team-photo-msg"), out = $("#team-photo-url");
+    if (!file) return;
+    msg.textContent = "Uploading…"; out.value = "";
+    try {
+      const url = await uploadImage("portfolio", file);
+      out.value = url; out.select();
+      let copied = false;
+      try { await navigator.clipboard.writeText(url); copied = true; } catch { /* clipboard blocked */ }
+      msg.textContent = copied ? "Done — link copied. Paste it at the end of the member's line, after the last |" : "Done — select the link above, copy it, and paste it at the end of the member's line, after the last |";
+    } catch (err) {
+      console.error(err);
+      msg.textContent = err.userMessage || err.message || "Upload failed.";
+    }
+    return;
+  }
   if (e.target.id === "ad-filter") { adFilter = e.target.value; show(current); }
   if (e.target.id === "review-filter") { reviewFilter = e.target.value; show(current); }
 });
