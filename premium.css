@@ -118,3 +118,7 @@ a.card:hover,.card.lift:hover{transform:none}
 .social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c4cee6;transition:background .25s,border-color .25s,color .25s,transform .2s}
 .social a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
 .social svg{width:20px;height:20px}
+
+/* Admin photo tool */
+.photo-tool{display:grid;gap:.5rem;margin-top:.7rem;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:14px;background:rgba(47,123,255,.06)}
+.photo-tool label{font-size:.85rem;font-weight:600;color:#d3dcf2}
