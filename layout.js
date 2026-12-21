@@ -17,6 +17,8 @@ const ICONS = {
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>',
   linkedin: '<path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.9 3.6-1.9 3 0 3.4 2 3.4 4.6V20h-4v-5.6c0-1.3 0-2.4-1.5-2.4S14 13.1 14 14.3V20h-4z"/>',
   youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+  x: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>',
+  tiktok: '<path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.15 0 5.7-2.55 5.7-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 };
 
@@ -27,7 +29,11 @@ export function renderSocials(el, items) {
     const url = safeUrl(it && it.value);
     if (!url) return "";
     const name = String(it.label || "").trim();
-    const key = ["facebook", "instagram", "linkedin", "youtube"].find((k) => name.toLowerCase().includes(k)) || "link";
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    const probe = `${name} ${host}`.toLowerCase();
+    let key = ["facebook", "instagram", "linkedin", "youtube", "tiktok"].find((k) => probe.includes(k));
+    if (!key && (/twitter/.test(probe) || /^x\.com$/.test(host) || name.trim().toLowerCase() === "x")) key = "x";
+    key = key || "link";
     return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer me" aria-label="${esc(name || key)}" title="${esc(name || key)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS[key]}</svg></a>`;
   }).join("");
   el.innerHTML = html;
