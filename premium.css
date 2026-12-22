@@ -122,3 +122,9 @@ a.card:hover,.card.lift:hover{transform:none}
 /* Admin photo tool */
 .photo-tool{display:grid;gap:.5rem;margin-top:.7rem;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:14px;background:rgba(47,123,255,.06)}
 .photo-tool label{font-size:.85rem;font-weight:600;color:#d3dcf2}
+
+/* Contact page extras */
+.audit-list{list-style:none;padding:0;margin:.6rem 0 0}
+.audit-list li{position:relative;padding:.4rem 0 .4rem 1.6rem;color:#d3dcf2;font-size:.95rem}
+.audit-list li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
+#contact-review .card{margin-top:.2rem}

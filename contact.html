@@ -23,6 +23,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>if(location.protocol==="file:"){addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070b14;color:#eef2ff;display:grid;place-items:center;padding:2rem;text-align:center;font:16px/1.6 system-ui,sans-serif";d.innerHTML="<div style=\"max-width:560px\"><h1 style=\"font-size:1.6rem\">Open this site through a local server</h1><p>Browsers block JavaScript modules when a page is opened by double-clicking (file://).</p><p><b>Windows:</b> double-click <code>start-windows.bat</code><br><b>Mac/Linux:</b> run <code>./start.sh</code><br>Then open <b>http://localhost:8080</b></p></div>";document.body.appendChild(d)})}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://struteline.github.io/strutlinemedia/#org", "name": "Strutline Media", "url": "https://struteline.github.io/strutlinemedia/", "email": "strutlinemedia2.o@gmail.com", "telephone": "+8801347316386", "slogan": "Structured Media. Measurable Growth.", "image": "https://struteline.github.io/strutlinemedia/og-image.png", "sameAs": ["https://www.facebook.com/profile.php?id=61597184925231", "https://www.instagram.com/strutlinemedia2.o/", "https://youtube.com/@strutlinemedia"]}, {"@type": "ContactPage", "@id": "https://struteline.github.io/strutlinemedia/contact.html#page", "url": "https://struteline.github.io/strutlinemedia/contact.html", "name": "Contact Strutline Media", "about": {"@id": "https://struteline.github.io/strutlinemedia/#org"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,11 +32,16 @@
 <section class="page-hero"><div class="container"><span class="eyebrow" data-hero>Contact</span><h1 data-split>Let's build your marketing system.</h1><p class="lead" data-hero>Tell us about your business and goals. We'll reply with next steps.</p></div></section>
 <section class="section" style="padding-top:1rem"><div class="container contact-grid">
   <aside class="contact-list" aria-label="Contact options">
+    <a class="btn btn-primary" id="book-call" href="#" target="_blank" rel="noopener noreferrer" hidden>📅 Book a 20-min call</a>
+    <p class="muted" id="book-note" hidden style="margin:-.4rem 0 .2rem;font-size:.85rem">Pick a time in your own time zone.</p>
     <a class="btn btn-wa" href="https://wa.me/8801347316386?text=Hi%20Strutline%20Media%2C%20I%27d%20like%20to%20talk%20about%20my%20marketing." target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
     <a class="btn btn-ghost" href="tel:+8801347316386">📞 Call +8801347316386</a>
     <a class="btn btn-ghost" href="mailto:strutlinemedia2.o@gmail.com">✉️ strutlinemedia2.o@gmail.com</a>
-    <div class="glass card" style="margin-top:.5rem"><h3>Free strategy consultation</h3><p class="muted">Not sure where to start? Book a no-obligation consultation and we'll map out priorities for your business.</p>
-      <a class="btn btn-primary" href="https://wa.me/8801347316386?text=Hi%20Strutline%20Media%2C%20I%27d%20like%20to%20book%20a%20free%20strategy%20consultation." target="_blank" rel="noopener noreferrer">Book a free consultation</a></div>
+    <p class="muted" id="response-note" hidden style="margin:.2rem 0 0;font-size:.9rem"></p>
+    <div class="glass card" style="margin-top:.5rem"><h3>What you get in a free audit</h3>
+      <ul class="audit-list"><li>A review of your website, ads and tracking setup</li><li>The biggest opportunities we spot for your business</li><li>A practical suggested plan, with no obligation</li></ul></div>
+    <div id="contact-review"></div>
+    <div class="social" id="contact-social" hidden aria-label="Social media"></div>
   </aside>
   <form class="glass form" id="contact-form" novalidate>
     <h2 id="audit" style="font-size:1.6rem;margin:0">Send us a message</h2>
@@ -45,7 +51,11 @@
     </div>
     <div class="row">
       <div class="field"><label for="phone">Phone / WhatsApp <span class="opt">(optional)</span></label><input id="phone" name="phone" data-type="phone" autocomplete="tel" inputmode="tel"><span class="err" data-error-for="phone"></span></div>
-      <div class="field"><label for="service">I'm interested in *</label><select id="service" name="service" required><option value="">Select…</option><option>Free marketing audit</option><option>Meta Ads Management</option><option>Google Ads Management</option><option>Social Media Marketing</option><option>SEO Optimization</option><option>Lead Generation</option><option>Content Marketing</option><option>Graphic Design</option><option>Video Ad Creation</option><option>Landing Page Design</option><option>Conversion Optimization</option><option>Other</option></select><span class="err" data-error-for="service"></span></div>
+      <div class="field"><label for="service">I'm interested in *</label><select id="service" name="service" required><option value="">Select…</option><option>Free marketing audit</option><option>Ads &amp; Lead Generation (Meta / Google)</option><option>SEO &amp; Content</option><option>Social Media</option><option>Design &amp; Video</option><option>Landing Page / CRO</option><option>Other</option></select><span class="err" data-error-for="service"></span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="budget">Monthly ad budget <span class="opt">(optional)</span></label><select id="budget" name="budget"><option value="">Select…</option><option>Under $500</option><option>$500-$2,000</option><option>$2,000+</option><option>Not sure yet</option></select><span class="err" data-error-for="budget"></span></div>
+      <div class="field"><label for="website">Website or Instagram <span class="opt">(optional)</span></label><input id="website" name="website" maxlength="200" placeholder="https://… or @yourbrand" autocomplete="url"><span class="err" data-error-for="website"></span></div>
     </div>
     <div class="field"><label for="message">Message *</label><textarea id="message" name="message" required minlength="10" maxlength="2000"></textarea><span class="err" data-error-for="message"></span></div>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_website" data-hp tabindex="-1" autocomplete="off"></label></div>

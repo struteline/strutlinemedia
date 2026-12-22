@@ -104,6 +104,7 @@ async function inquiriesPanel() {
     <article class="glass row-card">
       <div class="top"><div><strong>${esc(m.name)}</strong> ${m.is_read ? "" : '<span class="badge pending">New</span>'} <span class="chip">${esc(m.service || "General")}</span></div><span class="muted">${fmtDate(m.created_at)}</span></div>
       <div class="kv"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a>${m.phone ? ` · <a href="tel:${esc(m.phone)}">${esc(m.phone)}</a>${digits(m.phone) ? ` · <a href="https://wa.me/${digits(m.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}` : ""}</div>
+      ${m.budget || m.website ? `<div class="kv">${m.budget ? `<b>Budget:</b> ${esc(m.budget)}` : ""}${m.budget && m.website ? " · " : ""}${m.website ? `<b>Website/Instagram:</b> ${/^https?:/i.test(m.website) ? link(m.website) : esc(m.website)}` : ""}</div>` : ""}
       <p style="margin:0;white-space:pre-wrap">${esc(m.message)}</p>
       <div class="acts">${btn(m.is_read ? "Mark unread" : "Mark read", `data-act="toggle" data-table="contact_messages" data-id="${m.id}" data-field="is_read" data-value="${!m.is_read}"`)}${btn("Delete", `data-act="delete" data-table="contact_messages" data-id="${m.id}"`, "btn-danger")}</div>
     </article>`).join("");
@@ -161,6 +162,8 @@ const CONTENT_FIELDS = [
   { n: "intro_text", l: "Agency intro text", t: "area" },
   { n: "final_cta_title", l: "Final CTA title", t: "text" },
   { n: "final_cta_text", l: "Final CTA text", t: "area" },
+  { n: "booking_url", l: "Booking link (Calendly or Cal.com, https://…) — shows a “Book a 20-min call” button on the Contact page. Leave empty to hide.", t: "text" },
+  { n: "response_note", l: "Reply-time note on the Contact page (example: We reply within 24 hours). Leave empty to hide.", t: "text" },
   { n: "socials", l: "Social links — one per line: Facebook | https://facebook.com/yourpage  (also Instagram, LinkedIn, YouTube)", t: "kv" },
   { n: "faqs", l: "FAQ — one per line: Question | Answer", t: "qa" },
   { n: "team", l: "Team (About page) — one per line: Name | Role | Bio | Photo URL (optional)", t: "team" },
